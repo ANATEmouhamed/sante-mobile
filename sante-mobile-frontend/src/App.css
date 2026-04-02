@@ -1,0 +1,9 @@
+@media (max-width: 768px) {
+  .logo-section h1 {
+    font-size: 14px;
+  }
+
+  .menu span {
+    width: 20px;
+  }
+}

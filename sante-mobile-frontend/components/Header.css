@@ -1,0 +1,170 @@
+/* ===============================
+   BASE
+================================ */
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 255, 0),
+    rgba(191, 230, 253, 0.8)
+  );
+}
+
+/* ===============================
+   HEADER
+================================ */
+.header {
+  background: linear-gradient(
+    270deg,
+    rgba(191, 230, 253, 0.8),
+    rgba(45, 173, 45, 0)
+  );
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 40px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+/* ===============================
+   LOGO
+================================ */
+.logo img {
+  height: 60px;
+  width: auto;
+  border: none;
+}
+
+/* ===============================
+   NAV DESKTOP
+================================ */
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nav a {
+  text-decoration: none;
+  font-weight: 500;
+  color: #1e3a8a;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+/* underline animation */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background-color: #16a34a;
+  transition: width 0.3s ease;
+}
+
+.nav a:hover {
+  color: #16a34a;
+}
+
+.nav a:hover::after {
+  width: 100%;
+}
+
+/* bouton CTA */
+.nav .btn {
+  padding: 8px 18px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #1e88e5, #16a34a);
+  color: white;
+}
+
+.nav .btn::after {
+  display: none;
+}
+
+.nav .btn:hover {
+  color: #fff;
+}
+
+/* ===============================
+   BOUTON BURGER
+================================ */
+.burger {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.burger span {
+  width: 26px;
+  height: 3px;
+  background: #1e3a8a;
+  display: block;
+  margin: 5px 0;
+  transition: 0.3s;
+}
+
+/* animation burger */
+.burger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.burger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.burger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===============================
+   MOBILE
+================================ */
+@media (max-width: 768px) {
+  .burger {
+    display: block;
+  }
+
+  .nav {
+    position: fixed;
+    top: 70px;
+    right: 0;
+    width: 260px;
+    height: calc(100vh - 70px);
+    background: white;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    padding: 32px 24px;
+    gap: 20px;
+
+  
+    transition: transform 0.3s ease;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+  }
+
+ 
+
+  .nav a {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .nav .btn {
+    width: 100%;
+    text-align: center;
+    margin-top: 12px;
+  }
+}
